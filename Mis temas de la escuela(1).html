@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis temas de la escuela</title>
+<style>
+:root{
+  --page:#eaf3ff; --ink:#061126; --muted:#44608a; --link:#1456e0; --line:rgba(20,86,224,.18);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--page:#020817;--ink:#eaf3ff;--muted:#7f9cc7;--link:#6fb4ff;--line:rgba(111,180,255,.2)}
+}
+:root[data-theme="dark"]{--page:#020817;--ink:#eaf3ff;--muted:#7f9cc7;--link:#6fb4ff;--line:rgba(111,180,255,.2)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.47;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(3,11,28,.8);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;height:48px;background:rgba(3,11,28,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.bar{max-width:1080px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:6px}
+.links{display:flex;align-items:center;gap:2px;flex:1;min-width:0;height:100%;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links>:first-child{margin-left:auto}
+.links>:last-child{margin-right:auto}
+.chev,.srch{flex:none;background:none;border:0;color:#a9c8f5;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.chev{width:26px;height:28px;margin-left:-8px;border-radius:8px}
+.chev svg{transition:transform .25s}
+.chev[aria-expanded="true"] svg{transform:rotate(180deg)}
+.srch{width:34px;height:34px;border-radius:50%}
+.chev:hover,.srch:hover,.srch[aria-expanded="true"]{background:rgba(111,180,255,.18);color:#fff}
+.menu{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 64px);overflow-y:auto;background:rgba(3,11,28,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid rgba(111,180,255,.25);animation:drop .25s ease both}
+.menu[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.menu-in{max-width:1080px;margin:0 auto;padding:28px 22px 36px}
+.menu-h{display:inline-block;color:#8cc4ff;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;margin-bottom:14px}
+.menu-l{display:flex;flex-direction:column}
+.menu-l a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;color:#eaf3ff;text-decoration:none;font-size:clamp(1.1rem,2.6vw,1.55rem);font-weight:700;letter-spacing:-.02em;line-height:1.25;padding:11px 0;border-top:1px solid rgba(111,180,255,.14)}
+.menu-l a:hover{color:#7cc0ff}
+.menu-l i{font-style:normal;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:#6fb4ff;min-width:44px}
+.menu-l span{margin-left:auto;font-size:.8rem;font-weight:500;letter-spacing:0;color:#7f9cc7}
+.menu input{width:100%;font:inherit;font-size:1.15rem;color:#eaf3ff;background:rgba(111,160,255,.12);border:1px solid rgba(111,180,255,.3);border-radius:980px;padding:14px 22px;margin-bottom:12px;outline:none}
+.menu input:focus{border-color:#5ab0ff}
+.menu .none{color:#7f9cc7;padding:14px 0}
+.subhead{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (max-width:734px){.menu-l span{flex-basis:100%;margin-left:58px}}
+.bar a{color:#a9c8f5;text-decoration:none;font-size:.8rem;padding:6px 12px;border-radius:980px;white-space:nowrap;transition:background .25s,color .25s}
+.bar a:hover{color:#fff}
+.bar a.on{color:#fff;background:linear-gradient(135deg,#1456e0,#2f80ff)}
+a:focus-visible{outline:2px solid #5ab0ff;outline-offset:3px;border-radius:8px}
+section{display:none}
+section.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+section.on .hero>*,section.on .tile,section.on .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+section.on .hero>*:nth-child(2){animation-delay:.08s}
+section.on .hero>*:nth-child(3){animation-delay:.16s}
+section.on .tile:nth-child(2),section.on .card:nth-child(2){animation-delay:.1s}
+section.on .tile:nth-child(3),section.on .card:nth-child(3){animation-delay:.2s}
+section.on .tile:nth-child(4),section.on .card:nth-child(4){animation-delay:.3s}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#eaf3ff;padding:104px 22px 116px;
+  background:
+    radial-gradient(60% 70% at 15% 10%,rgba(47,128,255,.55),transparent 70%),
+    radial-gradient(55% 65% at 90% 90%,rgba(90,176,255,.4),transparent 70%),
+    linear-gradient(180deg,#030b1c,#07224f)}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+.hero::before{width:360px;height:360px;right:-90px;top:-110px;background:radial-gradient(circle at 30% 30%,#7cc0ff,#1456e0 60%,transparent 72%);opacity:.55}
+.hero::after{width:240px;height:240px;left:-70px;bottom:-90px;background:radial-gradient(circle at 60% 40%,#5ab0ff,#0a2a6b 65%,transparent 72%);opacity:.6}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8cc4ff;margin:0 0 18px}
+.hero h1,.hero h2{margin:0 auto 20px;max-width:13ch;font-size:clamp(3rem,10vw,6.6rem);line-height:1.01;letter-spacing:-.05em;font-weight:800;
+  background:linear-gradient(180deg,#fff 20%,#7cc0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:0 auto 34px;max-width:32ch;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.3;color:#b4d2f8;font-weight:500;letter-spacing:-.01em}
+.pill{display:inline-block;background:linear-gradient(135deg,#2f80ff,#5ab0ff);color:#021030;text-decoration:none;font-weight:600;font-size:1.05rem;padding:13px 28px;border-radius:980px;box-shadow:0 10px 30px rgba(47,128,255,.45);transition:transform .25s,box-shadow .25s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(47,128,255,.6)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile,.card{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;text-align:center}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:420px;padding:44px 40px;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 24px 50px rgba(20,86,224,.35)}
+.g0{background:linear-gradient(145deg,#0a2a6b,#1456e0);color:#fff}
+.g1{background:linear-gradient(145deg,#8ec8ff,#dcedff);color:#06204f}
+.g2{background:linear-gradient(145deg,#030b1c,#0f3a8f);color:#fff}
+.g3{background:linear-gradient(145deg,#1e6fff,#5ab0ff);color:#fff}
+.tile::after,.card::after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-80px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 68%)}
+.g1::after{background:radial-gradient(circle,rgba(47,128,255,.4),transparent 68%)}
+.num{display:block;font-size:.9rem;font-weight:700;letter-spacing:.16em;opacity:.7;margin-bottom:16px}
+.tile h3{margin:0 0 10px;font-size:clamp(2rem,4.6vw,2.9rem);letter-spacing:-.04em;line-height:1.05;font-weight:800}
+.tile p{margin:0 auto;max-width:24ch;font-size:1.15rem;line-height:1.3;opacity:.82}
+.tile em{font-style:normal;font-weight:600;font-size:1.05rem;margin-top:28px}
+.tile em::after{content:" ›"}
+.feat{padding:14px}
+.card{max-width:1080px;margin:0 auto 14px;padding:84px 40px}
+.card h3{margin:0 auto 14px;max-width:16ch;font-size:clamp(2.1rem,6vw,3.7rem);letter-spacing:-.045em;line-height:1.04;font-weight:800}
+.card p{margin:0 auto;max-width:38ch;font-size:clamp(1.05rem,2.4vw,1.4rem);line-height:1.35;opacity:.85}
+.subhead{max-width:1080px;margin:56px auto 28px;padding:0 22px;text-align:center}
+.subhead .eyebrow{color:var(--link)}
+.subhead h3{margin:0 auto 16px;max-width:16ch;font-size:clamp(2.2rem,6.5vw,4rem);letter-spacing:-.05em;line-height:1.03;font-weight:800}
+.author{display:inline-block;font-size:.92rem;font-weight:600;color:var(--link);border:1px solid var(--line);border-radius:980px;padding:7px 16px}
+.card.long{text-align:left;padding:56px 48px}
+.card.long h3{margin:0 0 16px;max-width:none;font-size:clamp(1.8rem,4.5vw,2.7rem)}
+.card.long p{margin:0;max-width:62ch;font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.55}
+@media (max-width:734px){.card.long{padding:40px 24px}}
+.partlabel{max-width:1080px;margin:72px auto 28px;padding:48px 22px 0;text-align:center;border-top:1px solid var(--line)}
+.partlabel .eyebrow{color:var(--link)}
+.partlabel h4{margin:0 auto;max-width:22ch;font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.04em;line-height:1.08;font-weight:800}
+.tablewrap{max-width:1080px;margin:0 auto 14px;padding:0 14px;overflow-x:auto}
+.tablewrap table{width:100%;min-width:1000px;border-collapse:separate;border-spacing:0;font-size:.92rem;line-height:1.5;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(111,160,255,.07)}
+.tablewrap th{background:linear-gradient(135deg,#0a2a6b,#1456e0);color:#fff;text-align:left;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:16px 18px}
+.tablewrap td{vertical-align:top;padding:18px;border-top:1px solid var(--line)}
+.tablewrap td.t1{font-weight:700;color:var(--link);min-width:150px}
+.pager{max-width:1080px;margin:0 auto;padding:36px 22px 72px;display:flex;justify-content:space-between;gap:16px}
+.pager a{color:var(--link);text-decoration:none;font-size:1.1rem;font-weight:500}
+.pager a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;text-align:center;padding:22px}
+@media (max-width:734px){
+  .grid{grid-template-columns:1fr}
+  .tile{min-height:320px;padding:36px 24px}
+  .card{padding:60px 24px}
+  .hero{padding:76px 22px 84px}
+}
+@media (prefers-reduced-motion:reduce){section.on .hero>*,section.on .tile,section.on .card{animation:none}.tile,.pill{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="bar"><div class="links" id="links"></div></div><div class="menu" id="menu" hidden></div></nav>
+<main id="main"></main>
+<footer id="foot"></footer>
+
+<script>
+/* ✏️ EDITA AQUÍ: tu nombre, escuela y los temas que has visto. */
+var SITE = {
+  name: "Natalia Ortega Hernández",
+  school: "Escuela Normal de Especialización Dr. Roberto Solís Quiroga",
+  title: "Lo que he aprendido.",
+  intro: "Todos los temas que he visto en clase, reunidos en un solo lugar."
+};
+var TOPICS = [
+  { id: "tema-1", title: "Etapas del Desarrollo Humano", summary: "Describe en una línea de qué trata este tema.",
+    points: [],
+    subtopics: [
+      { title: 'Áreas del Desarrollo Humano', author: 'García Cruz Yarely Nicole',
+        sections: [
+          ['Introducción', 'El desarrollo humano comprende diferentes áreas que permiten que una persona adquiera habilidades y capacidades a lo largo de su crecimiento. Entre ellas se encuentran el área física o motora y el área cognitiva.'],
+          ['Área física o motora', 'Está relacionada con el movimiento, el control y la coordinación del cuerpo, así como con la capacidad de interactuar con el entorno. Se divide principalmente en motricidad gruesa y motricidad fina.'],
+          ['Motricidad gruesa', 'Comprende movimientos amplios que involucran diferentes partes del cuerpo, como caminar, correr, saltar, bailar, gatear y rodar. Para desarrollarla es importante fortalecer los músculos y mejorar la coordinación.'],
+          ['Motricidad fina', 'Se relaciona con movimientos pequeños y precisos, principalmente de las manos y los dedos. Algunos ejemplos son tomar objetos, pintar, cortar, ensartar, agrupar y escribir. Estas actividades ayudan a desarrollar la precisión y coordinación.'],
+          ['Área cognitiva', 'Está relacionada con los procesos mentales que permiten aprender, pensar, comprender y resolver situaciones. Dentro de ella se encuentran habilidades como la memoria, atención, razonamiento, resolución de problemas y toma de decisiones. También incluye funciones como la planificación, organización, orientación espacial y reconocimiento del entorno, además de procesos relacionados con los sentidos, como la visión, audición y sensibilidad al tacto.'],
+          ['Conclusión', 'Las áreas física y cognitiva son fundamentales para el desarrollo integral, especialmente durante la infancia. La primera permite controlar y coordinar el cuerpo, mientras que la segunda ayuda a pensar, aprender y resolver problemas. Ambas se relacionan entre sí y contribuyen a que las personas puedan desenvolverse de manera independiente en su entorno.']
+        ],
+        parts: [
+          { title: 'Resumen: Área socioemocional y área del lenguaje y la comunicación',
+            sections: [
+              ['Introducción', 'El desarrollo humano es un proceso que ocurre durante toda la vida. En los niños existen diferentes áreas que van desarrollándose poco a poco y que están relacionadas entre sí. En nuestro trabajo se hablará principalmente del área socioemocional y del área del lenguaje y la comunicación.'],
+              ['Área socioemocional o psicosocial', 'El área socioemocional se relaciona con la manera en que los niños reconocen y expresan sus emociones, así como con la forma en que se relacionan con otras personas. En esta área se desarrollan habilidades como el autoconocimiento, la autorregulación, la autonomía, la empatía y la colaboración.'],
+              ['Ejemplo', 'Por ejemplo, un niño va aprendiendo a reconocer cuando está triste, enojado o feliz, y poco a poco aprende a expresar y controlar mejor lo que siente. También aprende a ser más independiente, a convivir con sus compañeros, compartir, respetar a los demás y comprender que otras personas pueden tener sentimientos diferentes a los suyos.'],
+              ['El papel de la familia y la escuela', 'La familia, los cuidadores, la escuela y las personas que rodean al niño tienen un papel importante en este desarrollo, ya que las experiencias y la forma en que se relacionan con él pueden ayudarlo a desarrollar sus habilidades emocionales y sociales. En la escuela, los docentes pueden ayudar mediante juegos, actividades en equipo, conversaciones sobre las emociones y actividades donde los niños puedan expresar lo que sienten y aprender a convivir.'],
+              ['Área del lenguaje y la comunicación', 'El lenguaje y la comunicación son importantes porque permiten que los niños expresen sus ideas, necesidades, emociones y pensamientos, además de poder comprender lo que otras personas quieren comunicarles. El lenguaje se va desarrollando poco a poco. Los niños comienzan comunicándose por medio de sonidos, gestos y expresiones, después aparecen las primeras palabras y posteriormente pueden formar frases y mantener conversaciones más completas.'],
+              ['Componentes del lenguaje', 'El lenguaje tiene diferentes componentes. La fonología se relaciona con los sonidos, la morfología con la formación de las palabras, la sintaxis con la forma de organizar las palabras, la semántica con el significado y la pragmática con la manera en que utilizamos el lenguaje dependiendo de la situación.'],
+              ['Cómo favorecer el lenguaje', 'Para favorecer el desarrollo del lenguaje es importante que los niños tengan oportunidades de hablar y escuchar. Algunas actividades que pueden ayudar son leer cuentos, conversar, cantar, jugar, describir imágenes y convivir con otros niños. El docente también tiene un papel importante, ya que puede crear actividades donde los niños tengan la oportunidad de expresar sus ideas, hacer preguntas y comunicarse con sus compañeros.'],
+              ['Relación entre las dos áreas', 'Estas dos áreas están relacionadas porque los niños necesitan comunicarse para expresar sus emociones, pedir ayuda, convivir y resolver conflictos. Por ejemplo, si un niño se enoja porque otro compañero tomó un juguete, puede aprender primero a reconocer que está enojado y después utilizar el lenguaje para explicar lo que pasó o pedir el juguete de una manera adecuada.'],
+              ['Conclusión', 'Por eso, consideramos mi compañera Abril y yo, que el área socioemocional y el área del lenguaje y la comunicación son muy importantes durante la infancia, ya que ayudan a los niños a conocerse, expresar lo que sienten, aprender y relacionarse mejor con las personas que los rodean.']
+            ] }
+        ] },
+      { title: 'Teorías del Desarrollo Humano', author: '',
+        sections: [
+          ['1. Sigmund Freud · Teoría psicosexual', 'Sostiene que los efectos de las experiencias de los primeros cinco años de vida de un niño moldean su personalidad de adulto: si en alguna de ellas no logra resolver los conflictos psicosexuales, si sufre una gran privación o si lo miman demasiado, hay probabilidades que se fije en esa etapa. Cuando ocurre eso su desarrollo psicosexual se frena y su carácter se forma a partir del problema no resuelto. Puede tener regresiones, es decir, retroceder a conductas que le procuraban placer en un estadio anterior, pero que han dejado de ser apropiadas en su etapa actual de desarrollo.'],
+          ['Fase oral (0-18 meses)', 'Durante esta fase aparecen los primeros impulsos que llevan a querer satisfacer lo que la libido promueve. La boca será la zona que busca esa satisfacción o placer.'],
+          ['Fase anal (18 meses - 3 años)', 'En esta etapa se da el control del esfínter. Freud postuló que la defecación estaba vinculada al placer y, por tanto, a la sexualidad.'],
+          ['Fase fálica (3-6 años)', 'La zona que proporciona placer y satisfacción serían los genitales, encontrando la satisfacción en la acción de orinar. Además, en esta etapa, se inicia la diferenciación entre niños y niñas y la curiosidad por saber cuáles son esas diferencias: los genitales, la forma de vestir, los juguetes, etc.'],
+          ['Fase de latencia (7-11 años)', 'No tiene una zona erógena asociada en concreto. Esto se debe a que los niños ya son más conscientes de los castigos que pueden recibir por el hecho de satisfacer sus necesidades en público. Esta fase está caracterizada, por ende, con el pudor y la vergüenza.'],
+          ['Fase genital (adolescencia en adelante)', 'Se caracteriza por los cambios físicos que tienen lugar en estas edades y durante toda la adolescencia.'],
+          ['2. Erik Erikson · Teoría del desarrollo psicosocial', 'Erik Erikson propuso que el desarrollo de las personas ocurre durante toda la vida y se divide en 8 etapas. En cada etapa existe un conflicto que la persona debe enfrentar, por ejemplo, en la adolescencia aparece identidad vs. confusión de roles. La forma en que enfrentamos estos conflictos influye en nuestra personalidad, relaciones y desarrollo. El ser humano se desarrolla durante toda su vida mediante diferentes etapas y desafíos.'],
+          ['3. Jean Piaget · Teoría del desarrollo cognitivo', 'Su teoría del desarrollo cognitivo propone que el ser humano construye activamente su conocimiento a medida que interactúa con su entorno. El desarrollo cognitivo se da en cuatro etapas sucesivas y universales.'],
+          ['Etapa sensorio motriz (0-2 años)', 'El aprendizaje se basa en la experiencia sensorial directa y en las acciones físicas. Permanencia del objeto (entender que los objetos siguen existiendo, aunque no se vean), inicio del pensamiento simbólico.'],
+          ['Etapa pre operacional (2-7 años)', 'Pensamiento egocéntrico, dificultad para ver el punto de vista de los demás y uso creciente del lenguaje. Desarrollo del juego simbólico, y mejora de la memoria y la imaginación.'],
+          ['Etapa de operaciones concretas (7-11 años)', 'Pensamiento más lógico y organizado, pero aún ligado a objetos concretos. Comprensión del concepto de conservación (cantidad, volumen y masa), clasificación y seriación.'],
+          ['Etapa de operaciones formales (12 años en adelante)', 'Pensamiento abstracto y lógico, y capacidad para hacer hipótesis y pensar en posibilidades. Razonamiento científico, pensamiento moral más complejo y resolución de problemas más elaborada.'],
+          ['4. Albert Bandura · Teoría del aprendizaje social', 'Albert Bandura explicó que las personas podemos aprender observando a otras personas. No necesitamos experimentar todo directamente; podemos observar una conducta, recordar cómo se realiza y posteriormente imitarla. En este aprendizaje intervienen la atención, retención, reproducción y motivación. Un ejemplo es cuando un niño aprende una conducta observando a sus padres o maestros. Aprendemos observando, imitando y tomando como referencia las conductas de otras personas.'],
+          ['5. Lev Vygotsky · Teoría sociocultural', 'Lev Vygotsky planteó que el aprendizaje y el desarrollo están relacionados con la sociedad, la cultura y la interacción con otras personas. Para él, el lenguaje tiene un papel fundamental en el desarrollo del pensamiento. También propuso el concepto de Zona de Desarrollo Próximo, que representa aquello que una persona puede lograr con ayuda de alguien que tiene más conocimientos o experiencia. Aprendemos mediante la interacción social, la cultura, el lenguaje y la ayuda de otras personas.']
+        ],
+        table: {
+          title: 'Cuadro comparativo de las etapas del desarrollo humano',
+          cols: ['Teoría', 'Autor', 'Edades', 'Etapas', 'Descripción', 'Ejemplo'],
+          rows: [
+            ['Teoría psicosexual', 'Sigmund Freud', 'Durante toda la vida.', ['Oral (0-1 años)', 'Anal (2-3 años)', 'Fálica (4-5 años)', 'Latencia (6-12 años)', 'Genital (13 años en adelante)'], 'La personalidad se desarrolla según las experiencias de vida de cada persona. Propone que la personalidad humana se forma a través de cinco etapas en la que la energía vital o libido busca placer en diferentes zonas del cuerpo.', '—'],
+            ['Teoría del desarrollo psicosocial', 'Erik Erikson', 'Durante toda la vida.', ['Confianza vs desconfianza (0-2 años)', 'Autonomía vs vergüenza y duda (2-3 años)', 'Iniciativa vs culpa (3-6 años)', 'Laboriosidad vs inferioridad (6-12 años)', 'Búsqueda de identidad vs difusión de identidad (12-20 años)', 'Intimidad vs aislamiento (20-40 años)', 'Integridad vs desesperación (60 años hasta la muerte)'], 'Propuso que el desarrollo de las personas ocurre durante toda la vida y se divide en 8 etapas.', '—'],
+            ['Teoría del desarrollo cognitivo', 'Jean Piaget', 'Durante toda la vida.', ['Sensorio motora (0-2 años)', 'Pre-operacional (2-7 años)', 'Operaciones concretas (7-12 años)', 'Operaciones formales (12 años hasta la adultez)'], 'El ser humano construye activamente su conocimiento a medida que interactúa con su entorno.', '—'],
+            ['Teoría del aprendizaje social', 'Albert Bandura', 'Durante toda la vida.', 'No hay etapas por edad, ocurre durante toda la vida.', 'Las personas podemos aprender observando a otras personas. Intervienen la atención, retención, reproducción y motivación.', 'Un niño observa que su mamá saluda amablemente a los vecinos y les da las gracias cuando lo ayudan. Con el tiempo, el niño repite las mismas conductas.'],
+            ['Teoría sociocultural', 'Lev Vygotsky', 'Durante toda la vida.', 'No hay etapas fijas.', 'El aprendizaje y el desarrollo están relacionados con la sociedad, la cultura y la interacción con otras personas.', 'Un niño no sabe resolver una operación matemática por sí solo, pero su maestra le explica los pasos y le muestra cómo hacerlo. Con la ayuda de la maestra, el niño logra resolverla y, después de practicar, consigue hacerlo sin ayuda.'],
+            ['Teoría del apego', 'John Bowlby', 'Durante toda la vida.', '0 a 3 años, se forma durante toda la vida.', 'Explica cómo los niños forman vínculos emocionales con sus cuidadores, estos vínculos les brindan seguridad, protección y confianza.', 'Niña de 12 meses llora cuando mamá sale de la sala y se calma cuando regresa y la abraza, en momento de despedida, con apoyo de abrazo de la madre, apego seguro.'],
+            ['Teoría del desarrollo moral', 'Lawrence Kohlberg', '4 años hasta la adultez.', ['Preconvencional: Actúa para evitar castigos o recibir recompensas.', 'Convencional: Respeta normas y busca la aprobación de los demás.', 'Postconvencional: Toma decisiones considerando derechos, justicia y principios éticos.'], 'Explica cómo las personas desarrollan su razonamiento sobre lo correcto y lo incorrecto.', 'Niño de 2 años guarda juguete en caja cuando agente dice “guardar”, en momento de cierre de juego, con apoyo de indicación verbal.'],
+            ['Teoría ecológica de los sistemas', 'Urie Bronfenbrenner', 'Durante toda la vida.', ['Microsistema: Representa el entorno más cercano al individuo.', 'Mesosistema: Las relaciones entre estos entornos pueden influir en el desarrollo.', 'Exosistema: Incluye los contextos en los que el individuo no participa directamente.', 'Macrosistema: Abarca las influencias culturales, sociales, económicas y políticas.', 'Cronosistema: Introduce el componente temporal, considerando los eventos importantes.'], 'Enfoque ambiental que explica cómo los distintos ambientes y contextos influyen en el desarrollo cognitivo, moral y relacional del individuo.', 'Bebé de 10 meses juega tranquilo en tapete porque mamá está cerca en la misma sala, en juego libre, con apoyo de presencia familiar. (microsistema)'],
+            ['Teoría del conductismo', 'John B. Watson', 'Durante toda la vida.', ['Objetividad: Estudia conductas observables y medibles.', 'Determinismo ambiental: La conducta depende del entorno.', 'Enfoque en el aprendizaje: Modificación de conducta por asociación estímulo-respuesta.'], 'Enfoque ambiental que explica cómo los distintos ambientes y contextos influyen en el desarrollo cognitivo, moral y relacional del individuo.', 'Bebé de 9 meses aplaude cuando escucha canción “bravo”, en ronda de canto, con apoyo de estímulo musical repetido por la agente. Aprendizaje asociación estímulo-respuesta.'],
+            ['Teoría humanista', 'Carl Rogers y Abraham Maslow', 'Desde la adolescencia durante toda la vida.', 'Adolescencia en adelante, ocurre durante toda la vida.', 'Nace como respuesta al conductismo, rechazando la idea del ser humano como una simple “rata de laboratorio”. Sostiene que las personas poseen una capacidad innata de crecimiento y una motivación profundamente interna.', 'Niña de 2 años elige sola muñeca en rincón de juego y juega 5 minutos con ella, en juego libre, sin apoyo de adulto, muestra iniciativa y autonomía.']
+          ]
+        } },
+      { title: 'Etapas del Desarrollo Humano', author: '',
+        sections: [
+          ['1. Etapa prenatal', 'La etapa prenatal abarca desde la fecundación hasta el nacimiento, aproximadamente durante 40 semanas. Es una fase fundamental porque en ella se forman las estructuras y funciones básicas del organismo. Se divide en tres fases.'],
+          ['Etapa germinal', 'Comienza con la fecundación y dura alrededor de dos semanas. Durante este periodo se forma el cigoto, que contiene la información genética de ambos progenitores. Este se divide continuamente hasta convertirse en blastocisto, que se implanta en el útero para continuar su desarrollo.'],
+          ['Etapa embrionaria', 'Ocurre entre la tercera y la octava semana. En esta fase se forman los principales órganos y sistemas del cuerpo, como el cerebro, la médula espinal, el corazón y el aparato digestivo. También se desarrollan la placenta y el cordón umbilical, encargados de proporcionar nutrientes y oxígeno al embrión. Debido a que los órganos están en formación, es una etapa muy sensible a factores perjudiciales como sustancias nocivas o infecciones.'],
+          ['Etapa fetal', 'Inicia alrededor de la novena semana y continúa hasta el nacimiento. Durante este tiempo el organismo crece rápidamente y los órganos maduran para poder funcionar fuera del útero. También se desarrollan los movimientos, los sentidos y la actividad cerebral. Al final de esta etapa, el bebé está preparado para adaptarse a la vida extrauterina. En conjunto, la etapa prenatal establece las bases físicas y biológicas del ser humano, por lo que los cuidados durante el embarazo son esenciales para un desarrollo saludable.'],
+          ['2. Primera infancia', 'La primera infancia es una etapa de crecimiento y aprendizaje muy rápido. Durante los primeros años, los bebés aprenden a reconocer a las personas que los cuidan, responden a sonidos, exploran objetos y comienzan a comprender lo que ocurre a su alrededor. En el desarrollo físico, adquieren habilidades como sostener la cabeza, sentarse, gatear y caminar. Estas habilidades no aparecen exactamente a la misma edad en todos los niños. En el aspecto cognitivo, empiezan a reconocer objetos y a comprender que estos siguen existiendo aunque no los vean. En el lenguaje, primero se comunican mediante el llanto, los gestos y los balbuceos, y después comienzan a decir sus primeras palabras. También se forman vínculos afectivos importantes con sus cuidadores. El cariño, la seguridad y la estimulación favorecen su desarrollo emocional y social.'],
+          ['3. Niñez', 'En la niñez temprana, los niños comienzan a realizar más actividades por sí mismos, como comer, vestirse con ayuda y recoger sus juguetes. Su lenguaje se vuelve más complejo y pueden expresar mejor sus necesidades, ideas y emociones. El juego tiene un papel fundamental porque les permite imaginar situaciones, resolver pequeños problemas, aprender reglas y relacionarse con otros niños. En esta etapa también comienzan a reconocer algunas normas sociales, como compartir, esperar turnos y respetar a sus compañeros. Sin embargo, todavía necesitan la orientación de los adultos para comprender y regular sus emociones. La familia y la educación preescolar contribuyen a fortalecer sus habilidades cognitivas, físicas, emocionales y sociales.'],
+          ['4. Adolescencia', 'La adolescencia es una etapa del desarrollo humano que ocurre entre la niñez y la adultez. Según la Organización Mundial de la Salud (OMS), comprende aproximadamente de los 10 a los 19 años. Durante este periodo se producen cambios físicos, psicológicos, emocionales y sociales que contribuyen a la formación de la identidad personal. En el aspecto físico, ocurre la pubertad, caracterizada por el crecimiento corporal y los cambios hormonales. En el desarrollo cognitivo, mejora la capacidad de razonar, analizar situaciones, resolver problemas y pensar en las consecuencias de las decisiones. En el ámbito emocional, los adolescentes aprenden a reconocer y regular sus emociones, aunque pueden experimentar cambios de ánimo e inseguridades mientras se adaptan a nuevas experiencias. En el aspecto social, las amistades adquieren una gran importancia, ya que contribuyen al sentido de pertenencia y al aprendizaje de habilidades para convivir con otras personas.'],
+          ['Identidad y etapas de la adolescencia', 'Asimismo, comienza una búsqueda de identidad en la que se definen los gustos, valores, intereses y metas personales. También aumenta progresivamente el deseo de independencia y la capacidad para tomar decisiones propias. La adolescencia se puede dividir en tres etapas: la adolescencia temprana, aproximadamente de los 10 a los 13 años; la adolescencia media, de los 14 a los 16 años; y la adolescencia tardía, de los 17 a los 19 años. Cada una presenta características particulares, aunque el desarrollo varía de una persona a otra. Esta etapa es fundamental porque permite desarrollar la autoestima, la autonomía, las habilidades sociales y la capacidad de afrontar dificultades. El acompañamiento de la familia, los docentes y la comunidad contribuye a que los adolescentes construyan relaciones saludables y se preparen para la vida adulta.'],
+          ['5. Etapa de la juventud', 'La juventud es una etapa de transición entre la adolescencia y la adultez, caracterizada por la construcción de la identidad, el desarrollo de la autonomía y la adquisición de nuevas responsabilidades. Durante este periodo, las personas toman decisiones relacionadas con sus estudios, trabajo, relaciones personales y proyectos de vida. Aprenden a asumir responsabilidades y a desarrollar independencia, aunque continúan necesitando apoyo de su entorno. En el aspecto físico, el organismo alcanza una mayor madurez y los hábitos de vida saludables adquieren gran importancia para el bienestar futuro. En el aspecto psicológico, los jóvenes reflexionan sobre sus valores, metas e identidad personal, mientras enfrentan retos relacionados con el futuro académico, laboral y social. Las relaciones familiares, de amistad y comunitarias también cobran relevancia, ya que contribuyen al desarrollo de habilidades sociales y al sentido de pertenencia. Asimismo, muchas personas atraviesan la transición de la educación al trabajo, enfrentando oportunidades y desafíos relacionados con el acceso a estudios y empleo. La juventud es una etapa clave para el desarrollo de capacidades, la participación social y la construcción de un proyecto de vida.'],
+          ['6. Adultez', 'La adultez es una etapa del desarrollo humano que sigue a la adolescencia. Se caracteriza por la madurez física, el desarrollo de la autonomía y la adquisición de responsabilidades personales, familiares, educativas y laborales. Sin embargo, el desarrollo no termina al llegar a esta etapa, ya que las personas continúan aprendiendo, cambiando y adquiriendo nuevas habilidades a lo largo de la vida.'],
+          ['Adultez temprana (20-39 años)', 'Durante la adultez temprana, que suele situarse aproximadamente entre los 20 y los 39 años, las personas pueden comenzar una carrera profesional, incorporarse al mundo laboral, establecer relaciones afectivas y desarrollar proyectos personales. También aprenden a administrar sus recursos, tomar decisiones importantes y asumir una mayor independencia.'],
+          ['Adultez media (40-59 años)', 'En la adultez media, aproximadamente entre los 40 y los 59 años, suele aumentar la experiencia personal y profesional. Las personas pueden asumir mayores responsabilidades laborales y familiares, reflexionar sobre sus logros y establecer nuevas metas. En esta etapa también pueden presentarse cambios físicos graduales y una mayor atención al cuidado de la salud.'],
+          ['Adultez tardía (desde los 60 años)', 'La adultez tardía, que generalmente comienza alrededor de los 60 años, se caracteriza por cambios relacionados con el envejecimiento. Algunas personas experimentan modificaciones en su fuerza física, movilidad o velocidad de procesamiento de información, aunque esto varía considerablemente. En esta etapa pueden adquirir importancia la jubilación, la convivencia familiar, las actividades recreativas y el mantenimiento de la autonomía y el bienestar emocional.'],
+          ['La adultez en lo cognitivo, emocional y social', 'En el aspecto cognitivo, las personas adultas utilizan sus conocimientos y experiencias para resolver problemas cotidianos y afrontar situaciones complejas. En el aspecto emocional, pueden fortalecer su capacidad para manejar conflictos y establecer relaciones significativas. En el ámbito social, desarrollan vínculos con la familia, las amistades y la comunidad, al mismo tiempo que desempeñan diferentes funciones en la sociedad. La adultez es importante porque permite aplicar los conocimientos adquiridos en etapas anteriores, construir proyectos de vida, asumir responsabilidades y contribuir al bienestar de otras personas. También demuestra que el aprendizaje y el desarrollo personal continúan durante toda la vida.'],
+          ['7. Etapa de la vejez', 'La vejez corresponde a la última etapa del desarrollo humano y suele iniciar alrededor de los 60 años. Se caracteriza por cambios físicos, psicológicos y sociales que forman parte del proceso natural de envejecimiento. En el aspecto físico pueden presentarse cambios en la piel, disminución de la fuerza muscular, pérdida de densidad ósea y modificaciones en los sentidos, como la visión y la audición. También pueden ocurrir cambios en distintos sistemas del organismo, aunque estos varían entre las personas.'],
+          ['La vejez en lo psicológico y social', 'A nivel psicológico, muchas personas realizan una reflexión sobre su vida, valoran sus experiencias y afrontan cambios relacionados con la salud, la independencia y la pérdida de seres queridos. Aunque pueden presentarse cambios en la memoria o en la velocidad para procesar información, se conservan conocimientos, experiencias y habilidades adquiridas a lo largo de los años. Socialmente, la vejez suele implicar cambios en los roles familiares y laborales, especialmente con la jubilación. Mantener relaciones significativas, participar en actividades comunitarias y recibir apoyo respetando la autonomía favorece el bienestar y una mejor calidad de vida. La vejez no debe entenderse únicamente como una etapa de limitaciones, sino también como un periodo en el que la experiencia, los conocimientos y la participación continúan siendo valiosos para la sociedad.'],
+          ['Conclusión', 'El desarrollo humano es un proceso continuo que comienza antes del nacimiento y se extiende hasta la vejez. Cada etapa presenta características, cambios y necesidades específicas que contribuyen al crecimiento integral de la persona. Factores como la familia, la educación, la salud y el entorno influyen en este proceso, por lo que es importante brindar apoyo y oportunidades adecuadas en cada momento de la vida.']
+        ] },
+      { title: 'Desarrollo humano de 0 a 6 años', author: '',
+        sections: [
+          ['Introducción', 'El desarrollo infantil es un proceso de cambios físicos, cognitivos, emocionales, sociales y del lenguaje que experimentan los niños desde antes de nacer hasta los primeros años de vida. Durante este proceso adquieren habilidades, conocimientos y mayor independencia.'],
+          ['Etapa prenatal', 'Comprende desde la concepción hasta el nacimiento y se divide en tres trimestres. Primer trimestre: se forman los órganos y las estructuras básicas, además comienza el desarrollo del cerebro y del sistema nervioso. Segundo trimestre: el cuerpo y los huesos crecen, aparecen los movimientos y continúan desarrollándose los sentidos. Tercer trimestre: aumenta el peso, maduran el cerebro y los pulmones, y el bebé se prepara para nacer.'],
+          ['Primera infancia: de 0 a 12 meses', 'Durante el primer año los bebés presentan cambios rápidos. Comienzan a levantar la cabeza, voltearse, sentarse y explorar objetos mediante sus sentidos. En cuanto a la comunicación, primero lloran para expresar sus necesidades, después balbucean, reconocen voces y personas familiares, sonríen y comienzan a responder a su nombre. Es importante hablarles, cantarles, responder a sus señales y ofrecerles un ambiente seguro.'],
+          ['De 1 a 2 años', 'En esta etapa los niños comienzan a caminar con mayor seguridad, correr, subir con ayuda y manipular objetos. También desarrollan sus primeras palabras, comprenden instrucciones sencillas, imitan actividades de los adultos y expresan emociones con mayor intensidad. Se recomienda ofrecer juegos, leer cuentos, nombrar objetos y permitirles tomar pequeñas decisiones.'],
+          ['De 2 a 3 años', 'El juego, la imitación y la comunicación se vuelven más complejos. Físico: corren, patean pelotas y suben escalones. Cognitivo y lenguaje: clasifican objetos, utilizan frases cortas y hacen preguntas. Socioemocional: comienzan a reconocer sus emociones, afirman su voluntad y juegan cerca de otros niños. En esta edad necesitan rutinas, límites claros y apoyo para expresar lo que sienten.'],
+          ['Desarrollo de 3 a 6 años', 'Durante esta etapa se fortalece el desarrollo integral. Los niños construyen su personalidad, adquieren hábitos, desarrollan su independencia, amplían su lenguaje y aprenden principalmente mediante el juego y la exploración. Es importante recordar que cada niño tiene su propio ritmo de aprendizaje y desarrollo.'],
+          ['Etapa preescolar: de 3 a 4 años', 'Los niños mejoran su coordinación, corren, saltan, comienzan a dibujar y amplían su vocabulario. Reconocen colores, clasifican objetos, expresan emociones y empiezan a participar en juegos con otros niños.'],
+          ['Etapa preescolar: de 4 a 5 años', 'Mejoran el equilibrio, realizan movimientos más precisos, cuentan experiencias y comprenden historias. También fortalecen la memoria, la atención, establecen amistades y comienzan a comprender los sentimientos de los demás.'],
+          ['Etapa preescolar: de 5 a 6 años', 'Desarrollan mayor control corporal, realizan dibujos más precisos, reconocen algunas letras y números, pueden escribir su nombre y contar hasta diez. También expresan opiniones, comparten con mayor facilidad, respetan turnos y asumen pequeñas responsabilidades.'],
+          ['Enfoques pedagógicos', 'Existen diferentes teorías que ayudan a comprender cómo aprenden los niños.'],
+          ['Lev Vygotsky', 'Explica que el aprendizaje se desarrolla mediante la interacción social, el lenguaje y la cultura. Los adultos y compañeros pueden ayudar al niño a realizar actividades que todavía no consigue hacer solo.'],
+          ['Jean Piaget', 'Considera que los niños construyen sus conocimientos mediante la exploración y las experiencias. Destaca la imaginación, el lenguaje y el juego simbólico.'],
+          ['Aprendizaje mediante el juego', 'Permite que los niños exploren, imaginen, se comuniquen, trabajen en equipo y resuelvan problemas.'],
+          ['Conclusión', 'El desarrollo infantil de los 0 a los 6 años es un proceso integral en el que se relacionan el crecimiento físico, el pensamiento, el lenguaje y las emociones. Los niños aprenden mediante el juego, la exploración, la convivencia y las experiencias. Por eso, la educadora tiene un papel importante al orientar, observar, preparar actividades y respetar el ritmo de aprendizaje de cada niño.']
+        ] },
+      { title: 'Desarrollo humano de 6 a 12 años', author: '',
+        sections: [
+          ['Resumen: Desarrollo infantil de los 6 a los 12 años', 'La presentación trata del Desarrollo Infantil en la Niñez Intermedia, de los 6 a los 12 años, y explica cómo el niño cambia en lo físico, lo cognitivo y lo socioemocional.'],
+          ['A los 6 años', 'Inicia formalmente la primaria, desarrolla mayor autonomía motora, mejora su lectoescritura inicial, empieza a clasificar objetos y a entender la conservación de cantidades, y busca la aprobación de los adultos mientras aprende a socializar.'],
+          ['A los 7 años', 'Consolida la lógica concreta, tiene mayor atención sostenida, perfecciona su escritura y su coordinación fina, y muestra un fuerte interés por las reglas estrictas, la justicia y las amistades basadas en gustos comunes.'],
+          ['A los 8 años', 'Sus movimientos son más fluidos y coordinados, su pensamiento se vuelve más flexible y analítico, mejora su memoria y su autoestima se fortalece con el éxito escolar o deportivo, además de que desarrolla mayor empatía y amistades más estables.'],
+          ['A los 9 años', 'Crece su independencia y responsabilidad, puede planificar proyectos a mediano plazo, su razonamiento es más estructurado, debate diferentes puntos de vista, valora mucho la opinión de sus amigos y se vuelve muy sensible ante lo que considera injusto.'],
+          ['A los 10 años', 'Inicia la aceleración del crecimiento y los primeros cambios de la pubertad, empieza el pensamiento abstracto e hipotético, comprende conceptos morales más complejos y busca activamente autonomía y privacidad, mientras sus amigos y la pertenencia al grupo se vuelven prioritarios.'],
+          ['A los 11 años', 'Destaca por un pensamiento crítico muy desarrollado, es capaz de analizar premisas abstractas, formular hipótesis y argumentar con solidez, pero también presenta fluctuaciones emocionales por la transición hormonal, preocupación por su autoimagen y necesidad de aceptación.'],
+          ['A los 12 años', 'Transita hacia la adolescencia total, consolida su maduración física puberal, domina el pensamiento abstracto e hipotético-deductivo, construye sólidamente su identidad y autoconcepto, muestra fuerte lealtad hacia su grupo de amigos y cuestiona las normas tradicionales.'],
+          ['Conclusión', 'En general, el niño pasa de aprender con lo concreto y con reglas claras a pensar de forma abstracta, crítica y moral, mientras busca cada vez más independencia y pertenencia a su grupo, al mismo tiempo que su cuerpo cambia por la pubertad.']
+        ] },
+      { title: 'Áreas física, cognitiva y psicosocial en la adolescencia', author: '',
+        sections: [
+          ['Resumen', 'La adolescencia es una etapa de transición entre la niñez y la adultez, aproximadamente de los 10 a los 19 años. En ella ocurren cambios en el cuerpo, el pensamiento, las emociones y las relaciones sociales. Estos cambios se organizan en tres áreas que se relacionan entre sí.'],
+          ['1. Área física', 'Se refiere a los cambios del cuerpo provocados principalmente por las hormonas y la maduración. Incluye el crecimiento de estatura y peso, el desarrollo sexual, los cambios en la voz y la aparición de vello corporal. Para favorecer un desarrollo saludable son importantes la alimentación equilibrada, la higiene, el descanso y la actividad física.'],
+          ['2. Área cognitiva', 'Comprende el desarrollo de las capacidades mentales. Durante esta etapa mejora la capacidad para razonar, resolver problemas, recordar, prestar atención y pensar de manera abstracta. También se fortalece el pensamiento crítico y la posibilidad de tomar decisiones y establecer metas.'],
+          ['3. Área psicosocial', 'Incluye el desarrollo emocional, personal y social. Los adolescentes construyen su identidad, buscan mayor autonomía, fortalecen sus amistades y desarrollan su autoestima. También aprenden a reconocer y expresar sus emociones y a relacionarse con otras personas.'],
+          ['Importancia en la educación especial', 'Conocer estas áreas permite reconocer que cada adolescente tiene características, necesidades y ritmos de desarrollo diferentes. En la escuela es importante respetar esas diferencias, ofrecer los apoyos necesarios, promover la participación y fortalecer la autonomía y las habilidades sociales.'],
+          ['Conclusión', 'Las áreas física, cognitiva y psicosocial trabajan en conjunto y contribuyen al desarrollo integral del adolescente. Por eso, la familia y la escuela deben brindar acompañamiento, orientación y oportunidades para que cada joven aprenda, conviva y se desarrolle de manera saludable.'],
+          ['Fuentes de consulta', 'Organización Mundial de la Salud (OMS); UNICEF; Papalia y Martorell, Desarrollo humano.']
+        ] }
+    ] },
+  { id: "tema-2", title: "Neurodesarrollo", summary: "Describe en una línea de qué trata este tema.",
+    points: [],
+    subtopics: [
+      { title: 'Desarrollo embrionario del sistema nervioso', author: 'García Cruz Yarely Nicole',
+        sections: [
+          ['Fecundación y segmentación', 'El desarrollo embrionario del sistema nervioso es un proceso que comienza desde las primeras etapas del desarrollo del embrión. Todo inicia con la fecundación, que ocurre habitualmente en la ampolla de la trompa uterina. En este momento se restablece el número normal de cromosomas, formando un cigoto, y comienza la segmentación que posteriormente da lugar al blastocisto.'],
+          ['Primera semana e implantación', 'En la primera semana, las células del embrión continúan dividiéndose hasta formar la mórula, que posteriormente llega al útero. Después ocurre la implantación del blastocisto en el endometrio. Alrededor del sexto y séptimo día, el trofoblasto comienza a unirse e introducirse en el tejido endometrial.'],
+          ['Gastrulación', 'En la tercera semana ocurre un proceso muy importante llamado gastrulación, mediante el cual se forman las tres capas germinativas: ectodermo, mesodermo y endodermo. Estas capas serán precursoras de diferentes tejidos del organismo. También comienza a establecerse la orientación del embrión. Para el desarrollo del sistema nervioso es especialmente importante el ectodermo, porque de él se originan los sistemas nerviosos central y periférico, además de participar en la formación de la cresta neural.'],
+          ['Neurulación', 'Después ocurre la neurulación. Primero aparece la placa neural, que es un engrosamiento del ectodermo. En ella se forma un surco neural, rodeado por pliegues neurales. Estos pliegues se fusionan y forman el tubo neural, que es el primordio del sistema nervioso central. Entre el ectodermo y el tubo neural también se forma la cresta neural. El tubo neural dará origen al encéfalo y la médula espinal, mientras que la cresta neural dará lugar a neuronas relacionadas con el sistema nervioso periférico, como las que forman parte de nervios, ganglios y plexos. Dentro del tubo neural también se diferencian regiones relacionadas con funciones sensitivas y motoras. La placa alar participa en la generación de muchas neuronas sensitivas, mientras que la placa basal participa en la generación de neuronas con funciones motoras o autónomas.'],
+          ['Vesículas encefálicas y ventrículos', 'Conforme continúa el desarrollo, aparecen las vesículas encefálicas. El prosencéfalo se desarrolla hacia estructuras como el diencéfalo y el telencéfalo, mientras que el rombencéfalo origina regiones como el metencéfalo y el mielencéfalo. También comienzan a diferenciarse neuronas sensitivas y motoras y a establecer conexiones. El interior del tubo neural también tiene una función importante, ya que posteriormente forma los ventrículos cerebrales, el canal central de la médula espinal y los conductos que los conectan.'],
+          ['Mielinización', 'Finalmente, ocurre la mielinización, proceso relacionado con la formación de mielina alrededor de los axones. En el sistema nervioso periférico comienza a observarse alrededor de las 24 semanas de la concepción y continúa con mayor intensidad después del nacimiento. En el sistema nervioso central participan los oligodendrocitos, mientras que en el sistema nervioso periférico las células de Schwann forman la mielina.'],
+          ['Conclusión personal', 'En conclusión, el sistema nervioso se forma mediante un proceso muy organizado que comienza desde las primeras etapas del desarrollo embrionario. Para mí, lo más importante es entender que el ectodermo da origen a la placa neural, esta forma el tubo neural y la cresta neural, y posteriormente estas estructuras permiten el desarrollo del sistema nervioso central y periférico. Todo este proceso es fundamental para que se formen estructuras como el cerebro, la médula espinal y los nervios.']
+        ],
+        parts: [
+          { title: 'Desarrollo embrionario del sistema nervioso', author: 'Ortiz Flores Lesly Danae',
+            sections: [
+              ['Introducción', 'El desarrollo embrionario del sistema nervioso es el proceso por el que se van formando las principales partes del sistema nervioso desde las primeras semanas del embarazo. Es un proceso que ocurre poco a poco y en el que las células del embrión comienzan a especializarse para formar diferentes estructuras. Una de las partes más importantes en este proceso es el ectodermo, que es una de las capas que se forman durante el desarrollo del embrión. De esta capa se origina gran parte del sistema nervioso.'],
+              ['Placa neural, tubo neural y cresta neural', 'Después aparece la placa neural, que comienza a doblarse hasta formar el tubo neural. El tubo neural es muy importante porque posteriormente dará origen al cerebro y a la médula espinal, que forman parte del sistema nervioso central. Al mismo tiempo, algunas células forman la cresta neural, que participa en la formación de diferentes estructuras del sistema nervioso periférico.'],
+              ['Regiones y conexiones', 'Conforme el embrión sigue creciendo, el tubo neural comienza a desarrollar diferentes regiones. Algunas de ellas formarán las distintas partes del cerebro, mientras que otras participarán en la formación de la médula espinal. También las células nerviosas empiezan a desplazarse, organizarse y establecer conexiones entre ellas.'],
+              ['Mielinización', 'Otro proceso importante es la mielinización, que consiste en la formación de una capa llamada mielina alrededor de algunas fibras nerviosas. Esta capa ayuda a que los impulsos nerviosos puedan transmitirse de una manera más rápida y eficiente.'],
+              ['Conclusión', 'En conclusión, el desarrollo embrionario del sistema nervioso es un proceso que empieza desde etapas muy tempranas y continúa durante el embarazo e incluso después del nacimiento. Gracias a este proceso se forman estructuras como el cerebro, la médula espinal y los nervios, que son indispensables para realizar funciones como movernos, sentir, pensar y responder a lo que ocurre a nuestro alrededor.']
+            ] },
+          { title: 'Desarrollo embrionario del sistema nervioso', author: 'Gutiérrez Ramírez Rogelio Gabriel',
+            sections: [
+              ['Neurulación', 'El desarrollo embrionario del sistema nervioso comienza en la tercera semana de gestación a través de la neurulación. Un grupo de células ectodérmicas se diferencia gracias a las señales de la notocorda para formar la placa neural, la cual se pliega hasta constituir el tubo neural y las crestas neurales. El tubo neural da origen a todo el sistema nervioso central (encéfalo y médula espinal), mientras que las crestas neurales migran para desarrollar la mayor parte del sistema nervioso periférico, incluyendo ganglios sensitivos y autónomos.'],
+              ['Vesículas encefálicas', 'Posteriormente, el extremo anterior del tubo neural experimenta una rápida dilatación y forma tres vesículas encefálicas primarias: el prosencéfalo (cerebro anterior), el mesencéfalo (cerebro medio) y el rombencéfalo (cerebro posterior). Hacia la quinta semana, estas estructuras sufren una nueva subdivisión para transformarse en cinco vesículas secundarias: el prosencéfalo da lugar al telencéfalo y diencéfalo; el mesencéfalo se mantiene; y el rombencéfalo se divide en metencéfalo y mielencéfalo, constituyendo las bases anatómicas del cerebro, el cerebelo y el tronco encefálico.'],
+              ['Proliferación, migración y apoptosis', 'Finalmente, las células del tubo neural (neuroblastos y glioblastos) proliferan y migran de forma ordenada mediante procesos de maduración y guía axonal para establecer los circuitos neuronales básicos. De forma paralela, el sistema ajusta la cantidad de células mediante apoptosis (muerte celular programada) para conservar solo las conexiones funcionales, asegurando así la correcta formación de la médula espinal y las complejas estructuras cerebrales.'],
+              ['El cierre de los neuroporos', 'Durante la neurulación, el tubo neural no se cierra de golpe, sino que lo hace como una “cremallera” desde el centro hacia los extremos. Quedan dos aberturas temporales. Neuroporo craneal: se cierra alrededor del día 25 de gestación. Su fallo al cerrar provoca anencefalia (ausencia de gran parte del cerebro). Neuroporo caudal: se cierra alrededor del día 27. Si no se sella correctamente, genera espina bífida (defecto en la columna vertebral y médula).'],
+              ['Organización dorso-ventral de la médula espinal', 'A medida que el tubo neural se consolida, se organiza funcionalmente en dos zonas bien definidas mediante señales químicas. Placa dorsal: da origen a las neuronas sensitivas. Placa ventral: da origen a las neuronas motoras.'],
+              ['El proceso de mielinización', 'Para que las señales nerviosas viajen con rapidez, las prolongaciones de las neuronas (axones) deben cubrirse de una capa aislante de grasa llamada mielina. Las células de Schwann mielinizan el sistema nervioso periférico, mientras que los oligodendrocitos lo hacen en el central. Este proceso empieza en el periodo fetal tardío y no termina con el nacimiento; se extiende intensamente durante la infancia y adolescencia.'],
+              ['Formación de las cavidades cerebrales (sistema ventricular)', 'El hueco interior del tubo neural no desaparece. Al transformarse la estructura exterior, ese canal interno evoluciona para formar el sistema ventricular por el que circula el líquido cefalorraquídeo: los ventrículos laterales (en el telencéfalo), el tercer ventrículo (en el diencéfalo), el acueducto cerebral (en el mesencéfalo) y el cuarto ventrículo (en el rombencéfalo).']
+            ] },
+          { title: 'Desarrollo embrionario del sistema nervioso', author: 'Montalvo Zamora Karol',
+            sections: [
+              ['Inicio y neurulación', 'El desarrollo embrionario del sistema nervioso comienza durante las primeras semanas del embarazo a partir del ectodermo, una de las tres capas germinales del embrión. Este proceso ocurre principalmente mediante varias etapas. Primero se produce la neurulación, en la que el ectodermo se engrosa y forma la placa neural. Después, la placa se invagina y forma el surco neural, cuyos bordes se unen para formar el tubo neural. De este tubo se desarrollarán principalmente el cerebro y la médula espinal, mientras que las células de la cresta neural originarán diferentes estructuras del sistema nervioso periférico.'],
+              ['Proliferación, diferenciación y migración', 'Posteriormente ocurre la proliferación y diferenciación celular, donde las células nerviosas se multiplican y comienzan a especializarse en neuronas y células gliales. Después sucede la migración neuronal, durante la cual las células se desplazan hacia las zonas donde formarán las diferentes estructuras del sistema nervioso.'],
+              ['Organización y maduración', 'Finalmente, se lleva a cabo la organización y maduración, en la que las neuronas establecen conexiones entre sí mediante las sinapsis y se forman redes nerviosas cada vez más complejas. Así, a lo largo del desarrollo embrionario, el sistema nervioso pasa de una estructura sencilla a un sistema organizado que permite coordinar y controlar las funciones del organismo.']
+            ] }
+        ] },
+      { title: 'Sistema Nervioso Central y Periférico', author: '',
+        sections: [
+          ['Resumen: Encéfalo y protección del SNC', 'El sistema nervioso es el encargado de recibir información del entorno y del propio cuerpo, procesarla y generar respuestas. Se divide en sistema nervioso central (SNC) y sistema nervioso periférico. El SNC está formado principalmente por el encéfalo y la médula espinal. El encéfalo se encuentra dentro del cráneo y está formado por tres estructuras principales: cerebro, cerebelo y tronco encefálico.'],
+          ['El cerebro', 'El cerebro es la estructura más grande del encéfalo y está dividido en dos hemisferios: derecho e izquierdo. Cada hemisferio contiene cuatro lóbulos principales: frontal, parietal, temporal y occipital. Estos participan en funciones como el movimiento, el lenguaje, la memoria, el procesamiento de información sensorial y la percepción visual.'],
+          ['Cerebelo y tronco encefálico', 'El cerebelo se encuentra en la parte posterior e inferior del encéfalo. Su función principal es ayudar a coordinar los movimientos, el equilibrio y la postura, además de contribuir a la precisión de los movimientos. El tronco encefálico conecta el encéfalo con la médula espinal y participa en funciones importantes para mantener la vida, como la respiración, la frecuencia cardíaca y la regulación de algunos reflejos.'],
+          ['Protección del SNC', 'El SNC necesita protección porque es muy delicado. El cráneo protege al encéfalo mediante una estructura ósea resistente. Además, tanto el encéfalo como la médula espinal están cubiertos por tres membranas llamadas meninges: duramadre, aracnoides y piamadre. También cuentan con el líquido cefalorraquídeo, que ayuda a amortiguar golpes y proporciona protección adicional.']
+        ],
+        parts: [
+          { title: 'Resumen: Sistema nervioso periférico',
+            sections: [
+              ['Sistema nervioso periférico (SNP)', 'El Sistema Nervioso Periférico (SNP) es el conjunto de nervios y ganglios que conecta el cerebro y la médula espinal (el sistema nervioso central) con el resto del cuerpo.'],
+              ['Sistema nervioso autónomo (SNA)', 'El sistema nervioso autónomo (SNA) es la división del sistema nervioso que regula de forma involuntaria y automática las funciones de los órganos internos, los vasos sanguíneos, el músculo cardíaco y las glándulas.'],
+              ['Nervios craneales y nervios raquídeos', 'Los nervios craneales y los nervios raquídeos se diferencian principalmente por su origen, cantidad y las zonas del cuerpo que controlan. Nervios craneales: nacen directamente del encéfalo o del tronco encefálico. Salen o entran por los agujeros del cráneo. Nervios raquídeos (o espinales): nacen de la médula espinal y salen a través de los espacios entre las vértebras. Diferencia principal: los nervios craneales se relacionan directamente con el encéfalo, mientras que los nervios raquídeos salen de la médula espinal.'],
+              ['Sistema nervioso simpático y parasimpático', 'El Sistema Nervioso Autónomo es una parte del sistema nervioso que controla muchas funciones involuntarias, es decir, actividades que normalmente no necesitamos controlar conscientemente. El sistema nervioso simpático prepara al organismo para situaciones que requieren acción, atención o respuesta rápida. Por eso suele relacionarse con la respuesta de “lucha o huida”. El sistema nervioso parasimpático favorece las funciones relacionadas con el descanso, la recuperación y la digestión.']
+            ] },
+          { title: 'Resumen: La médula espinal y la neurona',
+            sections: [
+              ['La médula espinal', 'La médula espinal es una parte del sistema nervioso central que se encuentra protegida por la columna vertebral. Su función principal es comunicar el cerebro con diferentes partes del cuerpo. Por ella viajan mensajes que llevan información desde el cuerpo hacia el cerebro y también órdenes desde el cerebro hacia los músculos. Además, participa en los actos reflejos, que son respuestas rápidas y automáticas ante ciertos estímulos, como retirar la mano cuando tocamos algo caliente.'],
+              ['La célula nerviosa (neurona)', 'La neurona es la célula principal del sistema nervioso y se encarga de recibir y transmitir información. El soma contiene el núcleo y es la parte que mantiene funcionando la célula. Las dendritas reciben señales de otras células. Después, la información viaja por el axón, que es una prolongación larga de la neurona. La vaina de mielina recubre el axón y permite que los impulsos nerviosos se transmitan con mayor rapidez.'],
+              ['La sinapsis', 'Las neuronas se comunican mediante un proceso llamado sinapsis. Cuando el impulso nervioso llega al final del axón, la neurona libera sustancias llamadas neurotransmisores. Estos pasan por un pequeño espacio entre las células y se unen a receptores de la siguiente célula. De esta manera, la información puede continuar su recorrido. Algunos neurotransmisores conocidos son la dopamina, la serotonina y la acetilcolina.']
+            ] },
+          { title: 'Resumen: Funcionamiento neuronal e integración sensorial, del impulso eléctrico al aprendizaje',
+            sections: [
+              ['Funcionamiento neuronal', 'El funcionamiento neuronal comienza cuando las dendritas actúan como antenas receptoras que captan estímulos del entorno o del cuerpo. Estos estímulos se transforman en un impulso eléctrico que viaja a lo largo del axón, el cual está recubierto por una vaina de mielina que actúa como aislante y acelerador para que la señal no pierda intensidad. Al llegar al final del axón ocurre la transmisión sináptica, liberando neurotransmisores hacia la siguiente célula.'],
+              ['Integración sensorial', 'Este mecanismo permite la integración sensorial, un proceso neurológico involuntario mediante el cual el sistema nervioso central organiza e interpreta la información de los sentidos para dar una respuesta adaptativa, siendo indispensable para prestar atención, aprender y autorregularse. En este proceso destacan el sistema vestibular (que regula el equilibrio y movimiento) y el sistema propioceptivo (que aporta la conciencia de los músculos y la posición corporal).'],
+              ['Hipersensibilidad e hiposensibilidad', 'Cuando existen fallas en este procesamiento, se manifiestan de dos formas: la hipersensibilidad, donde el sistema capta los estímulos de forma exagerada provocando que un ruido común se sienta como un trueno o que el contacto físico se perciba como agresión, reaccionando con miedo o irritabilidad, y la hiposensibilidad, donde al tener un umbral muy alto, la persona requiere estímulos muy intensos para registrar la información, buscando saltar, chocar o girar bruscamente para lograr activarse.'],
+              ['Importancia en la Educación Especial', 'En la Educación Especial, comprender esta neuroanatomía básica es vital porque evita diagnósticos erróneos, impidiendo que se etiquete injustamente a un alumno como mal portado o con déficit de atención cuando su cuerpo simplemente busca autorregulación. Asimismo, permite implementar adaptaciones ambientales en el aula, como disminuir el exceso de estímulos visuales, autorizar el uso de audífonos reductores de ruido o aplicar pausas activas de movimiento y estiramiento que calibren los sistemas vestibular y propioceptivo, devolviendo la concentración y el bienestar al grupo.']
+            ] }
+        ] },
+      { title: 'DSM-5', author: '',
+        sections: [
+          ['Los trastornos del neurodesarrollo', 'De acuerdo con el DSM-5, los trastornos del neurodesarrollo constituyen un capítulo clínico fundamental que agrupa a un conjunto de afecciones con inicio en el período del desarrollo, manifestándose habitualmente de forma precoz antes del ingreso escolar o durante los primeros años de la infancia. En el DSM-5 se establece que la característica principal de estas condiciones es la presencia de déficits en el desarrollo que provocan limitaciones significativas en el funcionamiento personal, social, académico o laboral del individuo, representando alteraciones de origen neurobiológico en la maduración del Sistema Nervioso Central.'],
+          ['Siete categorías diagnósticas', 'De acuerdo con el DSM-5, este capítulo se subdivide en siete categorías diagnósticas oficiales que abarcan desde dificultades muy específicas en áreas acotadas hasta deficiencias globales.'],
+          ['1. Discapacidades intelectuales', 'La primera categoría corresponde a las discapacidades intelectuales, donde en el DSM-5 se exige para el Trastorno del Desarrollo Intelectual el cumplimiento de tres criterios clínicos obligatorios: el Criterio A, que contempla deficiencias en las capacidades mentales generales como el razonamiento, la resolución de problemas, la planificación y el aprendizaje; el Criterio B, que abarca deficiencias del comportamiento adaptativo que producen un fracaso en la autonomía personal y la responsabilidad social cotidiana; y el Criterio C, que exige el inicio de dichas deficiencias durante el período del desarrollo, evaluando la gravedad (Leve, Moderado, Grave y Profundo) basándose en el funcionamiento adaptativo y no solo en el Coeficiente Intelectual, e incluyendo también en este bloque el retraso global del desarrollo para menores de 5 años y la discapacidad intelectual no especificada.'],
+          ['2. Trastornos de la comunicación', 'La segunda categoría abarca a los trastornos de la comunicación, los cuales de acuerdo con el DSM-5 afectan el desarrollo del lenguaje, el habla y la comunicación social, incluyendo el trastorno del lenguaje por dificultades persistentes en la adquisición y uso de la gramática y el vocabulario, el trastorno fonológico por problemas en la producción de sonidos, el trastorno de la fluidez de inicio en la infancia o tartamudez por alteraciones temporales del habla, y el trastorno de la comunicación social pragmática por dificultades en el uso verbal y no verbal de la interacción social.'],
+          ['3. Trastorno del Espectro Autista (TEA)', 'La tercera categoría es el Trastorno del Espectro Autista (TEA), el cual unificó en el manual anterior categorías separadas como el autismo clásico y el Asperger; en el DSM-5 se establece que para diagnosticar TEA se deben cumplir estrictamente dos ejes sintomatológicos nucleares: déficits persistentes en la comunicación y en la interacción social en diversos contextos, y patrones restrictivos y repetitivos de comportamiento, intereses o actividades tales como estereotipias, adherencia inflexible a rutinas o alteraciones sensoriales.'],
+          ['4. Trastorno por Déficit de Atención con Hiperactividad (TDAH)', 'La cuarta categoría es el Trastorno por Déficit de Atención con Hiperactividad (TDAH), definido según el DSM-5 como un patrón persistente de inatención y/o hiperactividad-impulsividad que interfiere de forma directa con el funcionamiento, exigiendo como requisito diagnóstico indispensable que varios de los síntomas estuvieran presentes antes de los 12 años y se manifestaran obligatoriamente en dos o más contextos, permitiendo clasificarlo en su presentación combinada, predominio de inatención o predominio hiperactivo-impulsivo.'],
+          ['5. Trastornos específicos del aprendizaje', 'La quinta categoría corresponde a los trastornos específicos del aprendizaje, caracterizados de acuerdo con el DSM-5 por dificultades persistentes durante al menos 6 meses a pesar de intervenciones dirigidas, exigiendo especificar si afectan la lectura (dislexia), la expresión escrita (disgrafía) o el cálculo matemático (discalculia), sin explicarse por discapacidad intelectual ni falta de instrucción.'],
+          ['6. Trastornos motores', 'La sexta categoría agrupa a los trastornos motores, donde en el DSM-5 se incluyen el trastorno del desarrollo de la coordinación o dispraxia por torpeza e imprecisión motora, el trastorno de movimientos estereotipados repetitivos sin objetivo aparente, y los trastornos de tics como el Síndrome de Tourette o tics persistentes.'],
+          ['7. Otros trastornos del neurodesarrollo', 'Finalmente, el DSM-5 contempla la categoría de otros trastornos del neurodesarrollo para cuadros clínicos con síntomas característicos que causan malestar pero no cumplen todos los criterios de las categorías anteriores, adoptando globalmente una perspectiva de ciclo vital donde los síntomas evolucionan con la maduración y reconociendo la alta tasa de comorbilidad en la co-ocurrencia de varios de estos trastornos en una misma persona.']
+        ] },
+      { title: 'Alteraciones y Trastornos del Neurodesarrollo', author: '',
+        sections: [
+          ['¿Qué son los trastornos del neurodesarrollo?', 'Los trastornos del neurodesarrollo son trastornos con base neurológica que pueden afectar la adquisición, retención o aplicación de habilidades específicas o conjuntos de información. Consisten en alteraciones en la atención, la memoria, la percepción, el lenguaje, la resolución de problemas o la interacción social.'],
+          ['Trastorno del espectro autista (TEA)', 'El trastorno del espectro autista (TEA) es un trastorno del desarrollo, que dura toda la vida. Hay una triada de alteraciones que tienen todos los niños con TEA: dificultades en las relaciones con otros, dificultades para comunicarse y comportamientos atípicos.'],
+          ['Características principales', 'Comunicación e interacción social: dificultades para interpretar señales sociales, mantener la reciprocidad en una conversación, comprender gestos o establecer contacto visual. Conductas repetitivas e intereses restringidos: preferencia marcada por las rutinas, resistencia a los cambios y participación en comportamientos repetitivos (como balancearse o alinear objetos) o intereses muy absorbentes. Diferencias sensoriales: mayor o menor sensibilidad a estímulos del entorno, como ruidos fuertes, luces intensas o ciertas texturas y alimentos.'],
+          ['Niveles de apoyo', 'El término “espectro” refleja la gran diversidad en la manifestación de los síntomas y en la cantidad de asistencia que cada persona requiere. Según los manuales clínicos actuales (como el DSM-5), se clasifica en tres niveles de necesidad de apoyo. Nivel 1: requiere apoyo para desenvolverse en ciertos contextos o iniciar interacciones sociales. Nivel 2: requiere apoyo notable debido a una mayor rigidez en las rutinas y dificultades en la comunicación verbal o no verbal. Nivel 3: requiere apoyo muy notable por limitaciones severas en la comunicación y gran malestar ante los cambios o alteraciones en el entorno.'],
+          ['Diagnóstico e intervención', 'Detección temprana: las primeras señales suelen notarse durante los primeros dos años de vida (a veces entre los 15 y 24 meses). Un diagnóstico confiable puede realizarse habitualmente a partir de los 2 años mediante evaluaciones clínicas del comportamiento. Abordaje terapéutico: no existe una “cura” porque no es una enfermedad, sino una condición de vida. El acompañamiento incluye terapias de lenguaje, terapia ocupacional, enfoques conductuales (como el análisis conductual aplicado o ABA) y apoyo psicoeducativo adaptado a cada persona.'],
+          ['¿Se diagnostican igual las niñas que los niños con TEA?', 'La respuesta es que NO. Se dice que el TEA es más frecuente en los niños que en las niñas, pero en los últimos años se ha visto que es porque no se diagnostican las niñas. Cuanto más grave es (TEA con discapacidad intelectual) será más fácil diagnosticar en ambos sexos. Pero cuando son casos más leves (TEA con inteligencia normal o elevada) pasan más desapercibidas y cuesta más diagnosticarlas.'],
+          ['Diferencias de las niñas con TEA: el lenguaje', 'Tienen mejor lenguaje que los niños. A veces es rico y sofisticado. Con un tono de voz infantil y alto. Son más expresivas que los niños. Usan más gestos faciales y del resto del cuerpo. Pueden sonreír. Tienen más contacto visual. Pueden presentar mutismo selectivo (dejar de hablar en ciertas situaciones o con determinadas personas). Repiten más preguntas o palabras que pronuncian ellas mismas o que acaban de oír.'],
+          ['Diferencias de las niñas con TEA: la socialización', 'Las niñas tienen mayores habilidades sociales, hacen un “camuflaje de sus dificultades”. Lo hacen imitando a los chicos de su edad, de forma mecánica, no espontánea. Llevan una “máscara social” para tratar de encajar en el grupo. Aunque tienen interés por relacionarse, no saben cómo hacerlo. Les cuesta interpretar las intenciones, expresiones y bromas de los demás: muchas veces son irónicas. Se relacionan mejor con adultos o con niños más pequeños. Son niñas solitarias, tímidas, no suelen tener amigas. Buscan lugares tranquilos y aislados. Se sienten más felices en casa, es su lugar de confort. Pueden ser víctimas de acoso escolar, de grooming (ciberacoso y abuso sexual online) y de violencia en las relaciones de amistad y amorosas. Son más vulnerables a padecer estos abusos por: mayor facilidad para establecer comunicación por internet, baja autoestima, dependencia, ingenuidad, querer caer bien y no identificar el abuso ni los peligros.'],
+          ['Diferencias de las niñas con TEA: el juego', 'Su juego parece normal. Desarrollan algo de juego simbólico (comidas, muñecas), pero se centran más en organizar el juego, en preparar la escena, en ordenar. Alinean sus juguetes. Es un juego obsesivo. Juego solitario. Utilizan sus propias manos para representar figuras. Pueden tener amigos imaginarios, hasta en la adolescencia. Cuando juegan con otros niños son muy dominantes. Les gusta pintar y las manualidades. Los intereses son parecidos a las demás niñas. Los niños sin embargo suelen tener intereses más peculiares (electrónica, trenes, dinosaurios, desmontar aparatos, ciencia, astronomía). Juegan con juguetes de niñas más pequeñas que su edad.'],
+          ['Diferencias de las niñas con TEA: la conducta', 'A partir de los 6 años hacen menos movimientos repetitivos que los niños (balancearse, mover las manos de un lado para el otro, etc.). Las alteraciones sensoriales de los niños con TEA se producen porque sus sentidos captan mal los estímulos externos, como la hipersensibilidad al ruido. Las niñas lo compensan con la gran memoria visoespacial que tienen y la gran memoria fotográfica. Son rígidas mentalmente, perfeccionistas. Es decir, les cuestan los cambios en general, adaptarse al nuevo profesor. No toleran las críticas. Les cuesta identificar y expresar los sentimientos, pero pueden sentir compasión u otras emociones más que los niños. Son altruistas. Pueden tener fobias. Los problemas de salud mental son más frecuentes en las niñas con TEA.'],
+          ['¿Qué patologías mentales pueden presentar?', 'Trastornos emocionales: son niñas ansiosas, les puede generar mucha ansiedad el ambiente social del entorno escolar. Pueden presentar depresión, intento de suicidio, autolesiones. De conducta: se autocontrolan, pero a veces estallan sobre todo en casa. Pueden tener rabietas, ser más irritables, desinhibidas e impulsivas. Los trastornos de conducta alimentaria son frecuentes en las niñas con TEA.']
+        ],
+        parts: [
+          { title: 'Discapacidad intelectual',
+            sections: [
+              ['¿Qué es la discapacidad intelectual?', 'La discapacidad intelectual es una condición del desarrollo que afecta el aprendizaje, el razonamiento y algunas habilidades de la vida diaria.'],
+              ['Causas', 'Puede originarse por alteraciones genéticas, infecciones durante el embarazo, consumo de alcohol, complicaciones durante el parto o problemas después del nacimiento.'],
+              ['Características', 'Algunas personas presentan dificultades para aprender, comunicarse, resolver problemas y realizar actividades cotidianas.'],
+              ['Tipos', 'Se clasifica en leve, moderada, grave y profunda, según las necesidades de apoyo.'],
+              ['Prevención', 'Los controles prenatales, evitar el alcohol y seguir las indicaciones médicas ayudan a reducir ciertos riesgos, aunque no todas las causas se pueden prevenir.'],
+              ['Educación Especial', 'Es importante utilizar imágenes, instrucciones sencillas, actividades prácticas y materiales adaptados para favorecer el aprendizaje.'],
+              ['Inclusión', 'Todas las personas merecen respeto, igualdad de oportunidades y los apoyos necesarios para desarrollar sus capacidades.'],
+              ['Conclusión', 'La discapacidad intelectual no define el valor de una persona. Cada individuo puede aprender y desarrollar habilidades de acuerdo con sus capacidades y los apoyos que recibe.']
+            ] }
+        ] },
+      { title: 'Plasticidad Cerebral', author: '',
+        sections: [
+          ['¿Qué es la plasticidad cerebral?', 'La plasticidad cerebral es la capacidad que tiene el cerebro para modificar su estructura, funcionamiento y conexiones neuronales en respuesta al aprendizaje, la experiencia, los estímulos del ambiente o incluso después de una lesión. Gracias a esta capacidad, el cerebro puede adaptarse constantemente a los cambios que ocurren a lo largo de la vida.'],
+          ['Plasticidad estructural y funcional', 'Existen diferentes tipos de plasticidad cerebral que permiten comprender cómo se producen estas adaptaciones. La plasticidad estructural se refiere a los cambios físicos que ocurren en el cerebro, como la formación de nuevas conexiones entre neuronas, el fortalecimiento de conexiones ya existentes o la eliminación de aquellas que se utilizan poco. Por otro lado, la plasticidad funcional consiste en la capacidad de algunas regiones cerebrales para reorganizar sus funciones y colaborar en tareas que antes realizaban otras áreas, especialmente cuando existe algún daño o alteración.'],
+          ['Plasticidad sináptica, neurogénesis, dendrítica y axonal', 'Otro tipo importante es la plasticidad sináptica, que ocurre en las sinapsis, es decir, en los puntos de comunicación entre las neuronas. Estas conexiones pueden fortalecerse o debilitarse de acuerdo con la frecuencia con que se utilizan, lo que la convierte en uno de los mecanismos fundamentales del aprendizaje y la memoria. También se encuentra la neurogénesis o plasticidad neuronal, relacionada con la formación de nuevas neuronas en determinadas regiones del cerebro, así como la plasticidad dendrítica y la plasticidad axonal, que implican cambios en las dendritas y los axones para mejorar o reorganizar la comunicación entre las células nerviosas.'],
+          ['Tipos de plasticidad según su función', 'Además, según la función que cumplen, los cambios cerebrales pueden clasificarse en plasticidad adaptativa, que favorece el aprendizaje y la adaptación a nuevas situaciones; plasticidad compensatoria, que ayuda a recuperar o sustituir funciones afectadas; y plasticidad maladaptativa, que se produce cuando ciertos cambios neuronales generan consecuencias negativas o contribuyen al mantenimiento de algunos trastornos.'],
+          ['Tipos de plasticidad según el momento', 'Finalmente, también se pueden distinguir la plasticidad del desarrollo, presente durante la formación y maduración del sistema nervioso; la plasticidad dependiente de la experiencia, que surge a partir de lo que vivimos y aprendemos; y la plasticidad posterior a una lesión, que participa en los procesos de recuperación y rehabilitación.'],
+          ['Plasticidad cerebral y aprendizaje', 'Cuando aprendemos algo nuevo, el cerebro modifica sus conexiones neuronales. Las neuronas se comunican mediante sinapsis, que se fortalecen con la práctica y la repetición, facilitando el aprendizaje.'],
+          ['Plasticidad cerebral y memoria', 'Permite almacenar y recuperar información. Existen tres tipos de memoria: sensorial, a corto plazo y a largo plazo. Cuando dejamos de practicar, algunas conexiones neuronales pueden debilitarse y dificultar el recuerdo.'],
+          ['Plasticidad cerebral y lesiones neurológicas', 'Ayuda al cerebro a reorganizar sus conexiones y funciones después de una lesión, favoreciendo la recuperación de algunas habilidades como hablar, caminar o recordar.'],
+          ['Beneficios e importancia', 'Favorece el aprendizaje, fortalece la memoria, desarrolla habilidades, permite adaptarnos a nuevas experiencias y contribuye a la recuperación después de algunas lesiones.'],
+          ['¿Cómo podemos estimularla?', 'Mediante la lectura, el ejercicio, los juegos, los rompecabezas, el aprendizaje de idiomas, la convivencia y el descanso adecuado.'],
+          ['Importancia en la infancia', 'Durante esta etapa, el cerebro tiene una gran capacidad de aprendizaje. Los juegos, cuentos, canciones y actividades educativas ayudan a desarrollar nuevas habilidades.'],
+          ['Mitos y realidades', 'El cerebro puede aprender durante toda la vida, continúa cambiando en la adultez y cada persona tiene su propio ritmo de aprendizaje. Además, no todas las lesiones se recuperan completamente.'],
+          ['Conclusión 1', 'La plasticidad cerebral demuestra que el cerebro no es un órgano estático, sino una estructura dinámica y flexible que cambia constantemente. Gracias a esta capacidad, las personas pueden aprender nuevas habilidades, adaptarse a diferentes circunstancias, recuperarse parcialmente de algunas lesiones y continuar desarrollando sus capacidades a lo largo de toda la vida.'],
+          ['Conclusión 2', 'La plasticidad cerebral permite aprender, recordar, adaptarnos y desarrollar nuevas habilidades durante toda la vida. En la educación, demuestra que todos los niños pueden desarrollar sus capacidades mediante experiencias y actividades adecuadas.']
+        ] }
+    ] },
+  { id: "tema-3", title: "Tema 3", summary: "Describe en una línea de qué trata este tema.",
+    points: [["Concepto clave", "Explica con tus palabras lo más importante."], ["Ejemplo", "Agrega un ejemplo."]] },
+  { id: "tema-4", title: "Tema 4", summary: "Describe en una línea de qué trata este tema.",
+    points: [["Concepto clave", "Explica con tus palabras lo más importante."], ["Ejemplo", "Agrega un ejemplo."]] }
+];
+
+var all = [{ id: "inicio", title: "Inicio" }].concat(TOPICS);
+function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function pad(n){ return n < 10 ? "0" + n : "" + n; }
+document.title = "Mis temas · " + SITE.school;
+document.getElementById("foot").textContent = SITE.name + " · " + SITE.school;
+var IDX = TOPICS.map(function(t){
+  return { id: t.id, title: t.title, subs: (t.subtopics || []).map(function(s, k){ return { id: t.id + "-s" + (k + 1), n: k + 1, title: s.title }; }) };
+});
+function topicOf(id){ return IDX.filter(function(x){ return x.id === id; })[0]; }
+var CHEV = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var menu = document.getElementById("menu"), links = document.getElementById("links"), openFor = null;
+links.innerHTML = all.map(function(p){
+  var t = topicOf(p.id), has = t && t.subs.length;
+  return '<a href="#' + p.id + '" data-id="' + p.id + '">' + esc(p.title) + '</a>' + (has ? '<button class="chev" type="button" data-id="' + p.id + '" aria-expanded="false" aria-label="Subtemas de ' + esc(p.title) + '">' + CHEV + '</button>' : '');
+}).join("");
+function syncAria(){
+  document.querySelectorAll(".chev").forEach(function(b){ b.setAttribute("aria-expanded", String(openFor === b.dataset.id)); });
+}
+function closeMenu(){ menu.hidden = true; openFor = null; syncAria(); }
+function openTopic(id){
+  var t = topicOf(id);
+  if (!t || !t.subs.length) { closeMenu(); return; }
+  menu.innerHTML = '<div class="menu-in"><a class="menu-h" href="#' + t.id + '">' + esc(t.title) + ' ›</a><div class="menu-l">' + t.subs.map(function(s){ return '<a href="#' + s.id + '"><i>' + pad(s.n) + '</i>' + esc(s.title) + '</a>'; }).join("") + '</div></div>';
+  menu.hidden = false; openFor = id; syncAria();
+}
+var canHover = window.matchMedia && window.matchMedia("(hover:hover)").matches;
+links.addEventListener("click", function(e){
+  var b = e.target.closest(".chev");
+  if (!b) return;
+  if (openFor === b.dataset.id) closeMenu(); else openTopic(b.dataset.id);
+});
+links.addEventListener("mouseover", function(e){
+  if (!canHover || openFor === "search") return;
+  var el = e.target.closest("a,.chev");
+  if (!el) return;
+  var t = topicOf(el.dataset.id);
+  if (t && t.subs.length) { if (openFor !== t.id) openTopic(t.id); } else closeMenu();
+});
+document.querySelector("nav").addEventListener("mouseleave", function(){ if (canHover && openFor && openFor !== "search") closeMenu(); });
+menu.addEventListener("click", function(e){
+  var a = e.target.closest("a");
+  if (!a) return;
+  var same = a.getAttribute("href") === location.hash;
+  closeMenu();
+  if (same) show();
+});
+document.addEventListener("click", function(e){ if (openFor && !e.target.closest("nav")) closeMenu(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMenu(); });
+
+var html = '<section id="inicio"><div class="hero"><span class="eyebrow">' + esc(SITE.school) + '</span><h1>' + esc(SITE.title) + '</h1><p class="sub">' + esc(SITE.intro) + '</p><a class="pill" href="#' + TOPICS[0].id + '">Explorar temas</a></div><div class="wrap"><div class="grid">';
+TOPICS.forEach(function(t, i){
+  html += '<a class="tile g' + (i % 4) + '" href="#' + t.id + '"><div><span class="num">' + pad(i + 1) + '</span><h3>' + esc(t.title) + '</h3><p>' + esc(t.summary) + '</p></div><em>Ver tema</em></a>';
+});
+html += '</div></div></section>';
+
+TOPICS.forEach(function(t, i){
+  html += '<section id="' + t.id + '"><div class="hero"><span class="eyebrow">Tema ' + pad(i + 1) + '</span><h2>' + esc(t.title) + '</h2><p class="sub">' + esc(t.summary) + '</p></div><div class="feat">';
+  (t.subtopics || []).forEach(function(s, k){
+    html += '<div class="subhead" id="' + t.id + '-s' + (k + 1) + '"><span class="eyebrow">Subtema ' + pad(k + 1) + '</span><h3>' + esc(s.title) + '</h3>' + (s.author ? '<span class="author">' + esc(s.author) + '</span>' : '') + '</div>';
+    s.sections.forEach(function(p, j){
+      html += '<div class="card long g' + ((j + k) % 4) + '"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>';
+    });
+    (s.parts || []).forEach(function(pt, m){
+      html += '<div class="partlabel"><span class="eyebrow">Subtema ' + pad(k + 1) + ' · Parte ' + pad(m + 2) + '</span><h4>' + esc(pt.title) + '</h4>' + (pt.author ? '<span class="author">' + esc(pt.author) + '</span>' : '') + '</div>';
+      pt.sections.forEach(function(p, j){
+        html += '<div class="card long g' + ((j + k + m + 1) % 4) + '"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>';
+      });
+    });
+    if (s.table) {
+      var tb = s.table;
+      html += '<div class="partlabel"><span class="eyebrow">Subtema ' + pad(k + 1) + ' · Cuadro comparativo</span><h4>' + esc(tb.title) + '</h4></div><div class="tablewrap"><table><thead><tr>' + tb.cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + tb.rows.map(function(r){ return '<tr>' + r.map(function(c, n){ var v = Array.isArray(c) ? c.map(esc).join('<br>') : esc(c); return '<td' + (n === 0 ? ' class="t1"' : '') + '>' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    }
+  });
+  t.points.forEach(function(p, j){
+    html += '<div class="card g' + ((j + i) % 4) + '"><span class="num">' + pad(j + 1) + '</span><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>';
+  });
+  var prev = all[i], next = all[i + 2];
+  html += '</div><div class="pager"><a href="#' + prev.id + '">‹ ' + esc(prev.title) + '</a>' + (next ? '<a href="#' + next.id + '">' + esc(next.title) + ' ›</a>' : '<span></span>') + '</div></section>';
+});
+document.getElementById("main").innerHTML = html;
+
+function show(){
+  var h = location.hash.slice(1) || "inicio";
+  var el = document.getElementById(h);
+  var sec = el && el.closest("section");
+  if (!sec) { el = sec = document.getElementById("inicio"); }
+  var id = sec.id;
+  document.querySelectorAll("section").forEach(function(s){ s.classList.toggle("on", s.id === id); });
+  document.querySelectorAll(".bar a").forEach(function(a){ a.classList.toggle("on", a.dataset.id === id); });
+  closeMenu();
+  if (el !== sec) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
